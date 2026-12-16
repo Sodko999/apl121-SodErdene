@@ -1,0 +1,289 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="Taxi Trip Management System"/>
+        <attribute name="authors" value=""/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-12-16 08:09:11 PM"/>
+        <attribute name="created" value="am9zaGg7U1pESzsyMDI2LTEyLTE2OzA4OjAzOjUxIFBNOzIxMzc="/>
+        <attribute name="edited" value="am9zaGg7U1pESzsyMDI2LTEyLTE2OzA4OjA5OjExIFBNOzE7MjI0Nw=="/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="choice" type="Integer" array="False" size=""/>
+            <declare name="count" type="Integer" array="False" size=""/>
+            <declare name="driver" type="String" array="True" size="100"/>
+            <declare name="date" type="String" array="True" size="100"/>
+            <declare name="distance" type="Real" array="True" size="100"/>
+            <declare name="fare" type="Real" array="True" size="100"/>
+            <assign variable="count" expression="0"/>
+            <do expression="choice != 0">
+                <output expression="&quot;TAXI TRIP MANAGEMENT SYSTEM&quot;" newline="True"/>
+                <output expression="&quot;1. Add Trip&quot;" newline="True"/>
+                <output expression="&quot;2. Display All Trips&quot;" newline="True"/>
+                <output expression="&quot;3. Search by Driver&quot;" newline="True"/>
+                <output expression="&quot;4. Sort by Income&quot;" newline="True"/>
+                <output expression="&quot;5. Calculate Daily Income&quot;" newline="True"/>
+                <output expression="&quot;0. Exit&quot;" newline="True"/>
+                <output expression="&quot;Enter your choice:&quot;" newline="True"/>
+                <input variable="choice"/>
+                <if expression="choice = 1">
+                    <then>
+                        <if expression="count &lt; 100">
+                            <then>
+                                <call expression="AddTrip(driver, date, distance, fare, count)"/>
+                                <assign variable="count" expression="count + 1"/>
+                                <output expression="&quot;Trip registered successfully!&quot;" newline="True"/>
+                            </then>
+                            <else>
+                                <output expression="&quot;Trip storage is full!&quot;" newline="True"/>
+                            </else>
+                        </if>
+                    </then>
+                    <else/>
+                </if>
+                <if expression="choice = 2">
+                    <then>
+                        <if expression="count &gt; 0">
+                            <then>
+                                <call expression="DisplayTrips(driver, date, distance, fare, count)"/>
+                            </then>
+                            <else>
+                                <output expression="&quot;No trips registered.&quot;" newline="True"/>
+                            </else>
+                        </if>
+                    </then>
+                    <else/>
+                </if>
+                <if expression="choice = 3">
+                    <then>
+                        <if expression="count &gt; 0">
+                            <then>
+                                <call expression="SearchDriver(driver, date, distance, fare, count)"/>
+                            </then>
+                            <else>
+                                <output expression="&quot;No trips registered.&quot;" newline="True"/>
+                            </else>
+                        </if>
+                    </then>
+                    <else/>
+                </if>
+                <if expression="choice = 4">
+                    <then>
+                        <if expression="count &gt; 0">
+                            <then>
+                                <call expression="SortTrips(driver, date, distance, fare, count)"/>
+                                <call expression="DisplayTrips(driver, date, distance, fare, count)"/>
+                            </then>
+                            <else>
+                                <output expression="&quot;No trips registered.&quot;" newline="True"/>
+                            </else>
+                        </if>
+                    </then>
+                    <else/>
+                </if>
+                <if expression="choice = 5">
+                    <then>
+                        <if expression="count &gt; 0">
+                            <then>
+                                <call expression="DailyIncome(driver, date, distance, fare, count)"/>
+                            </then>
+                            <else>
+                                <output expression="&quot;No trips registered.&quot;" newline="True"/>
+                            </else>
+                        </if>
+                    </then>
+                    <else/>
+                </if>
+                <if expression="choice &lt; 0 or choice &gt; 5">
+                    <then>
+                        <output expression="&quot;Invalid choice. Enter 0 to 5.&quot;" newline="True"/>
+                    </then>
+                    <else/>
+                </if>
+            </do>
+            <output expression="&quot;Thank you&quot;" newline="True"/>
+        </body>
+    </function>
+    <function name="AddTrip" type="None" variable="">
+        <parameters>
+            <parameter name="driver" type="String" array="True"/>
+            <parameter name="date" type="String" array="True"/>
+            <parameter name="distance" type="Real" array="True"/>
+            <parameter name="fare" type="Real" array="True"/>
+            <parameter name="count" type="Integer" array="False"/>
+        </parameters>
+        <body>
+            <do expression="driver[count] = &quot;&quot;">
+                <output expression="&quot;Enter driver name:&quot;" newline="True"/>
+                <input variable="driver[count]"/>
+                <if expression="driver[count] = &quot;&quot;">
+                    <then>
+                        <output expression="&quot;Please enter a nonempty value.&quot;" newline="True"/>
+                    </then>
+                    <else/>
+                </if>
+            </do>
+            <do expression="date[count] = &quot;&quot;">
+                <output expression="&quot;Enter date (YYYY-MM-DD):&quot;" newline="True"/>
+                <input variable="date[count]"/>
+                <if expression="date[count] = &quot;&quot;">
+                    <then>
+                        <output expression="&quot;Please enter a nonempty value.&quot;" newline="True"/>
+                    </then>
+                    <else/>
+                </if>
+            </do>
+            <do expression="distance[count] &lt; 0">
+                <output expression="&quot;Enter distance (km):&quot;" newline="True"/>
+                <input variable="distance[count]"/>
+                <if expression="distance[count] &lt; 0">
+                    <then>
+                        <output expression="&quot;Value cannot be negative.&quot;" newline="True"/>
+                    </then>
+                    <else/>
+                </if>
+            </do>
+            <do expression="fare[count] &lt; 0">
+                <output expression="&quot;Enter fare (MNT):&quot;" newline="True"/>
+                <input variable="fare[count]"/>
+                <if expression="fare[count] &lt; 0">
+                    <then>
+                        <output expression="&quot;Value cannot be negative.&quot;" newline="True"/>
+                    </then>
+                    <else/>
+                </if>
+            </do>
+        </body>
+    </function>
+    <function name="DailyIncome" type="None" variable="">
+        <parameters>
+            <parameter name="driver" type="String" array="True"/>
+            <parameter name="date" type="String" array="True"/>
+            <parameter name="distance" type="Real" array="True"/>
+            <parameter name="fare" type="Real" array="True"/>
+            <parameter name="count" type="Integer" array="False"/>
+        </parameters>
+        <body>
+            <declare name="i" type="Integer" array="False" size=""/>
+            <declare name="targetDate" type="String" array="False" size=""/>
+            <declare name="income" type="Real" array="False" size=""/>
+            <declare name="matches" type="Integer" array="False" size=""/>
+            <output expression="&quot;Enter date (YYYY-MM-DD):&quot;" newline="True"/>
+            <input variable="targetDate"/>
+            <assign variable="income" expression="0"/>
+            <assign variable="matches" expression="0"/>
+            <for variable="i" start="0" end="count - 1" direction="inc" step="1">
+                <if expression="date[i] = targetDate">
+                    <then>
+                        <assign variable="income" expression="income + fare[i]"/>
+                        <assign variable="matches" expression="matches + 1"/>
+                    </then>
+                    <else/>
+                </if>
+            </for>
+            <if expression="matches &gt; 0">
+                <then>
+                    <output expression="&quot;Daily income: &quot; &amp; income &amp; &quot; MNT&quot;" newline="True"/>
+                </then>
+                <else>
+                    <output expression="&quot;No trips on this date.&quot;" newline="True"/>
+                </else>
+            </if>
+        </body>
+    </function>
+    <function name="DisplayTrips" type="None" variable="">
+        <parameters>
+            <parameter name="driver" type="String" array="True"/>
+            <parameter name="date" type="String" array="True"/>
+            <parameter name="distance" type="Real" array="True"/>
+            <parameter name="fare" type="Real" array="True"/>
+            <parameter name="count" type="Integer" array="False"/>
+        </parameters>
+        <body>
+            <declare name="i" type="Integer" array="False" size=""/>
+            <for variable="i" start="0" end="count - 1" direction="inc" step="1">
+                <output expression="driver[i] &amp; &quot; | &quot; &amp; date[i] &amp; &quot; | &quot; &amp; distance[i] &amp; &quot; km | &quot; &amp; fare[i] &amp; &quot; MNT&quot;" newline="True"/>
+            </for>
+        </body>
+    </function>
+    <function name="SearchDriver" type="None" variable="">
+        <parameters>
+            <parameter name="driver" type="String" array="True"/>
+            <parameter name="date" type="String" array="True"/>
+            <parameter name="distance" type="Real" array="True"/>
+            <parameter name="fare" type="Real" array="True"/>
+            <parameter name="count" type="Integer" array="False"/>
+        </parameters>
+        <body>
+            <declare name="i" type="Integer" array="False" size=""/>
+            <declare name="searchName" type="String" array="False" size=""/>
+            <declare name="found" type="Boolean" array="False" size=""/>
+            <assign variable="found" expression="False"/>
+            <output expression="&quot;Enter driver name to search:&quot;" newline="True"/>
+            <input variable="searchName"/>
+            <for variable="i" start="0" end="count - 1" direction="inc" step="1">
+                <if expression="driver[i] = searchName">
+                    <then>
+                        <assign variable="found" expression="True"/>
+                        <output expression="driver[i] &amp; &quot; | &quot; &amp; date[i] &amp; &quot; | &quot; &amp; distance[i] &amp; &quot; km | &quot; &amp; fare[i] &amp; &quot; MNT&quot;" newline="True"/>
+                    </then>
+                    <else/>
+                </if>
+            </for>
+            <if expression="found = False">
+                <then>
+                    <output expression="&quot;Driver not found.&quot;" newline="True"/>
+                </then>
+                <else/>
+            </if>
+        </body>
+    </function>
+    <function name="SortTrips" type="None" variable="">
+        <parameters>
+            <parameter name="driver" type="String" array="True"/>
+            <parameter name="date" type="String" array="True"/>
+            <parameter name="distance" type="Real" array="True"/>
+            <parameter name="fare" type="Real" array="True"/>
+            <parameter name="count" type="Integer" array="False"/>
+        </parameters>
+        <body>
+            <declare name="i" type="Integer" array="False" size=""/>
+            <declare name="j" type="Integer" array="False" size=""/>
+            <declare name="tempDriver" type="String" array="False" size=""/>
+            <declare name="tempDate" type="String" array="False" size=""/>
+            <declare name="tempDistance" type="Real" array="False" size=""/>
+            <declare name="tempFare" type="Real" array="False" size=""/>
+            <if expression="count &gt; 1">
+                <then>
+                    <for variable="i" start="0" end="count - 2" direction="inc" step="1">
+                        <for variable="j" start="i + 1" end="count - 1" direction="inc" step="1">
+                            <if expression="fare[i] &lt; fare[j]">
+                                <then>
+                                    <assign variable="tempDriver" expression="driver[i]"/>
+                                    <assign variable="driver[i]" expression="driver[j]"/>
+                                    <assign variable="driver[j]" expression="tempDriver"/>
+                                    <assign variable="tempDate" expression="date[i]"/>
+                                    <assign variable="date[i]" expression="date[j]"/>
+                                    <assign variable="date[j]" expression="tempDate"/>
+                                    <assign variable="tempDistance" expression="distance[i]"/>
+                                    <assign variable="distance[i]" expression="distance[j]"/>
+                                    <assign variable="distance[j]" expression="tempDistance"/>
+                                    <assign variable="tempFare" expression="fare[i]"/>
+                                    <assign variable="fare[i]" expression="fare[j]"/>
+                                    <assign variable="fare[j]" expression="tempFare"/>
+                                </then>
+                                <else/>
+                            </if>
+                        </for>
+                    </for>
+                    <output expression="&quot;Trips sorted by fare, highest first.&quot;" newline="True"/>
+                </then>
+                <else>
+                    <output expression="&quot;Only one trip registered.&quot;" newline="True"/>
+                </else>
+            </if>
+        </body>
+    </function>
+</flowgorithm>
