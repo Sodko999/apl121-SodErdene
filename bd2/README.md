@@ -50,3 +50,4 @@ Flowgorithm болон VS кодын нэр үгсийг амарчлан анг
 | Буруу оролт шалгах | readText(), readNumber(), readDate() |
 
 ## Тайлбар бичлэг
+https://youtu.be/0ocjA2shDok
